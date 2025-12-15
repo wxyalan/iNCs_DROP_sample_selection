@@ -76,7 +76,9 @@ def main():
 
     ap.add_argument("--min_junction_reads", type=int, default=3)
     ap.add_argument("--min_overhang", type=int, default=10)
-    ap.add_argument("--max_chr_name_len", type=int, default=5)
+    
+    # [Critical Change]: Increased default from 5 to 10 to include chr10-chr22
+    ap.add_argument("--max_chr_name_len", type=int, default=6)
 
     ap.add_argument("--flank", type=int, default=5)
     ap.add_argument("--out_dir", required=True)
@@ -154,6 +156,7 @@ def main():
     for _, r in sel.iterrows():
         df = read_star_sj(r["sj_path"])
         df = df[(df["split_reads"] >= args.min_junction_reads) & (df["overhang"] >= args.min_overhang)]
+        # Filter logic here uses args.max_chr_name_len
         df = df[df["seqnames"].astype(str).str.len() < args.max_chr_name_len]
         df = df[["seqnames", "start", "end", "width", "strand", "split_reads"]].copy()
         df["sample"] = r["pID"]
@@ -231,13 +234,13 @@ def main():
     )
 
     print("[DONE]")
-    print("  sample_map.tsv    :", sample_map_path)
-    print("  bam_list.txt      :", bam_list_all)
-    print("  bam_list.se.txt   :", bam_list_se)
-    print("  bam_list.pe.txt   :", bam_list_pe)
-    print("  junctions.tsv     :", junctions_path)
-    print("  splicesites.tsv   :", splicesites_path)
-    print("  saf.tsv           :", saf_path)
+    print("  sample_map.tsv     :", sample_map_path)
+    print("  bam_list.txt       :", bam_list_all)
+    print("  bam_list.se.txt    :", bam_list_se)
+    print("  bam_list.pe.txt    :", bam_list_pe)
+    print("  junctions.tsv      :", junctions_path)
+    print("  splicesites.tsv    :", splicesites_path)
+    print("  saf.tsv            :", saf_path)
 
 if __name__ == "__main__":
     main()
