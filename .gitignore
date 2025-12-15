@@ -1,0 +1,17 @@
+# 默认忽略所有文件和目录
+*
+# 允许遍历目录
+!*/
+# 允许跟踪的文件类型
+!*.py
+!*.ipynb
+!*.sh
+!*.bash
+!*.sbatch
+!*.slurm
+!.gitignore
+!README*
+# 重新忽略 notebook 的检查点目录
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
