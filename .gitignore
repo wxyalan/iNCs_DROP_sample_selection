@@ -10,6 +10,8 @@
 !*.sbatch
 !*.slurm
 !.gitignore
+!*.R
+!*.Rmd
 !README*
 # 重新忽略 notebook 的检查点目录
 .ipynb_checkpoints/
